@@ -2,6 +2,8 @@ using Microsoft.EntityFrameworkCore;
 using CalculadoraRPN.Database;
 using CalculadoraRPN.Services;
 using CalculadoraRPN.Operators;
+using CalculadoraRPN.Dtos;
+using Microsoft.AspNetCore.Mvc;
 
 var builder = WebApplication.CreateBuilder(args);
 
