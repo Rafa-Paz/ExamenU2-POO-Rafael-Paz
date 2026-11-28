@@ -1,17 +1,36 @@
 using Microsoft.EntityFrameworkCore;
 using CalculadoraRPN.Database;
 using CalculadoraRPN.Services;
+using CalculadoraRPN.Operators;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-
 builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+
+
+builder.Services.AddSingleton<IOperador, Suma>();
+builder.Services.AddSingleton<IOperador, Resta>();
+builder.Services.AddSingleton<IOperador, Multiplicacion>();
+builder.Services.AddSingleton<IOperador, Division>();
+builder.Services.AddSingleton<IOperador, Potencia>();
+
+builder.Services.AddSingleton<IRpnService, RpnService>();
+
+
+builder.Services.AddDbContext<CalculadoraDbContext>(
+    options => options.UseSqlite(
+        builder.Configuration.GetConnectionString(
+            "CalculadoraConnection"
+        )
+    )
+);
+
+
+builder.Services.AddScoped<IOperacionService, OperacionService>();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
