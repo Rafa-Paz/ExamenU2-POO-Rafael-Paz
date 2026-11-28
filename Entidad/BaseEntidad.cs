@@ -1,12 +1,9 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+namespace CalculadoraRPN.Entities;
 
-namespace ExamenU2.Entidad
+public abstract class BaseEntity
 {
-    public class BaseEntidad
-    {
-        
-    }
+    public Guid Id { get; set; } = Guid.NewGuid();
+
+    public DateTime FechaCreacion { get; set; }
+        = DateTime.UtcNow;
 }

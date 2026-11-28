@@ -1,3 +1,6 @@
+using Microsoft.EntityFrameworkCore;
+using CalculadoraRPN.Database;
+using CalculadoraRPN.Services;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
